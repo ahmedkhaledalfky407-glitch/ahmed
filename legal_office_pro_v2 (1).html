@@ -1,0 +1,755 @@
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0;font-family:'Segoe UI',system-ui,sans-serif}
+:root{--bg:#07101f;--bg2:#0d1a2e;--bg3:#112038;--bg4:#162640;--gold:#b8963e;--gold2:#d4af5a;--goldl:#f0d080;--border:rgba(184,150,62,0.18);--border2:rgba(255,255,255,0.07);--text:rgba(255,255,255,0.88);--muted:rgba(255,255,255,0.42);--sw:230px}
+body{background:var(--bg);color:var(--text);direction:rtl;min-height:700px}
+.shell{display:flex;min-height:700px}
+
+.sb{width:var(--sw);background:var(--bg2);border-left:1px solid var(--border);display:flex;flex-direction:column;flex-shrink:0}
+.sb-head{padding:22px 18px 18px;border-bottom:1px solid var(--border)}
+.logo-wrap{display:flex;align-items:center;gap:12px;margin-bottom:6px}
+.logo-svg{width:42px;height:42px;flex-shrink:0}
+.logo-text h1{font-size:15px;font-weight:500;color:var(--goldl);line-height:1.2}
+.logo-text p{font-size:10px;color:var(--gold);opacity:.7;margin-top:2px}
+.office-tag{font-size:10px;color:var(--muted);padding:4px 8px;background:rgba(184,150,62,0.08);border:0.5px solid var(--border);border-radius:5px;display:inline-block;margin-top:6px}
+
+.nav-grp{padding:14px 0 6px}
+.nav-grp-title{font-size:9px;color:var(--muted);padding:0 18px 7px;letter-spacing:1.2px;text-transform:uppercase}
+.ni{display:flex;align-items:center;gap:10px;padding:9px 18px;font-size:12.5px;color:var(--muted);cursor:pointer;transition:.15s;border-right:2px solid transparent;position:relative}
+.ni:hover{color:var(--text);background:rgba(255,255,255,0.03)}
+.ni.on{color:var(--goldl);background:rgba(184,150,62,0.09);border-right-color:var(--gold2)}
+.ni svg{width:15px;height:15px;flex-shrink:0;opacity:.7}
+.ni.on svg{opacity:1}
+.ni .badge-count{margin-right:auto;background:var(--gold);color:#07101f;font-size:9px;font-weight:500;padding:1px 5px;border-radius:8px}
+
+.sb-user{padding:14px 18px;border-top:1px solid var(--border);display:flex;align-items:center;gap:10px;margin-top:auto}
+.ava{width:32px;height:32px;border-radius:50%;background:linear-gradient(135deg,#b8963e,#7a5e1e);display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:500;color:#07101f;flex-shrink:0}
+.sb-user .u-info{flex:1;min-width:0}
+.sb-user .u-name{font-size:12px;font-weight:500;color:var(--text)}
+.sb-user .u-role{font-size:10px;color:var(--gold);opacity:.8}
+
+.main{flex:1;display:flex;flex-direction:column;min-width:0;background:var(--bg)}
+.topbar{background:var(--bg2);border-bottom:1px solid var(--border2);height:54px;padding:0 24px;display:flex;align-items:center;justify-content:space-between;flex-shrink:0}
+.tb-left{display:flex;align-items:center;gap:12px}
+.tb-title{font-size:16px;font-weight:500;color:var(--goldl)}
+.tb-breadcrumb{font-size:11px;color:var(--muted)}
+.tb-right{display:flex;align-items:center;gap:10px}
+.tb-btn{width:34px;height:34px;border-radius:8px;border:0.5px solid var(--border2);background:rgba(255,255,255,0.04);display:flex;align-items:center;justify-content:center;cursor:pointer;transition:.15s}
+.tb-btn:hover{background:rgba(255,255,255,0.07)}
+.tb-btn svg{width:16px;height:16px;color:var(--muted)}
+.date-chip{font-size:11px;color:var(--muted);padding:5px 10px;border-radius:6px;border:0.5px solid var(--border2);background:rgba(255,255,255,0.03)}
+
+.content{flex:1;padding:22px 24px;overflow-y:auto}
+.pg{display:none}.pg.on{display:block}
+
+.sc-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:22px}
+.sc{background:var(--bg3);border:0.5px solid var(--border2);border-radius:12px;padding:16px 18px;position:relative;overflow:hidden}
+.sc::before{content:'';position:absolute;top:0;right:0;width:3px;height:100%;border-radius:0}
+.sc.gold::before{background:var(--gold)}
+.sc.blue::before{background:#2d6be4}
+.sc.green::before{background:#22a366}
+.sc.red::before{background:#d44040}
+.sc-label{font-size:10px;color:var(--muted);margin-bottom:8px;text-transform:uppercase;letter-spacing:.5px}
+.sc-val{font-size:28px;font-weight:500;color:var(--text);line-height:1}
+.sc-sub{font-size:11px;margin-top:5px;color:var(--muted)}
+.sc.gold .sc-val{color:var(--gold2)}
+
+.card{background:var(--bg3);border:0.5px solid var(--border2);border-radius:12px;padding:18px}
+.ch{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px}
+.ch h3{font-size:13px;font-weight:500;color:var(--text)}
+.ch-actions{display:flex;gap:8px}
+
+.btn{padding:7px 14px;border-radius:7px;font-size:12px;cursor:pointer;border:none;transition:.15s;font-weight:500}
+.btn-gold{background:var(--gold);color:#07101f}
+.btn-gold:hover{background:var(--gold2)}
+.btn-outline{background:rgba(255,255,255,0.05);color:var(--muted);border:0.5px solid var(--border2)}
+.btn-outline:hover{background:rgba(255,255,255,0.08);color:var(--text)}
+.btn-sm{padding:4px 10px;font-size:11px;border-radius:5px}
+.btn-danger{background:rgba(212,64,64,0.15);color:#f09595;border:0.5px solid rgba(212,64,64,0.3)}
+.btn-danger:hover{background:rgba(212,64,64,0.25)}
+
+.badge{display:inline-flex;align-items:center;gap:4px;padding:3px 9px;border-radius:10px;font-size:10px;font-weight:500}
+.bg{background:rgba(34,163,102,.18);color:#5dcaa5}
+.br{background:rgba(212,64,64,.18);color:#f09595}
+.by{background:rgba(186,117,23,.18);color:#fac775}
+.bb{background:rgba(45,107,228,.18);color:#85b7eb}
+.bgold{background:rgba(184,150,62,.18);color:var(--gold2)}
+
+.tbl{width:100%;border-collapse:collapse;font-size:12px}
+.tbl th{text-align:right;padding:9px 12px;color:var(--muted);font-weight:400;border-bottom:0.5px solid var(--border2);white-space:nowrap;font-size:11px;text-transform:uppercase;letter-spacing:.4px}
+.tbl td{padding:10px 12px;color:var(--text);border-bottom:0.5px solid rgba(255,255,255,0.03)}
+.tbl tr:hover td{background:rgba(255,255,255,0.015)}
+.tbl .act{display:flex;gap:5px}
+.act-btn{padding:3px 8px;border-radius:5px;font-size:10px;cursor:pointer;border:0.5px solid var(--border2);background:rgba(255,255,255,0.04);color:var(--muted);transition:.15s}
+.act-btn:hover{background:rgba(255,255,255,0.08);color:var(--text)}
+.act-btn.edit{border-color:rgba(184,150,62,.3);color:var(--gold)}
+.act-btn.del{border-color:rgba(212,64,64,.3);color:#f09595}
+
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px}
+.form-row.full{grid-template-columns:1fr}
+.field label{display:block;font-size:11px;color:var(--muted);margin-bottom:5px}
+.field input,.field select,.field textarea{width:100%;background:var(--bg4);border:0.5px solid var(--border2);border-radius:7px;padding:9px 12px;font-size:12.5px;color:var(--text);outline:none;transition:.15s;direction:rtl}
+.field input:focus,.field select:focus,.field textarea:focus{border-color:rgba(184,150,62,.5);background:rgba(22,38,64,.8)}
+.field select option{background:var(--bg2)}
+.field textarea{resize:vertical;min-height:70px}
+
+.li{display:flex;align-items:center;gap:12px;padding:11px 0;border-bottom:0.5px solid rgba(255,255,255,0.04)}
+.li:last-child{border:none}
+.li-av{width:36px;height:36px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:500;flex-shrink:0}
+.li-info{flex:1;min-width:0}
+.li-name{font-size:13px;font-weight:500;color:var(--text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.li-sub{font-size:11px;color:var(--muted);margin-top:2px}
+.li-end{text-align:left;flex-shrink:0}
+
+.modal-wrap{display:none;min-height:500px;background:rgba(7,16,31,0.82);align-items:flex-start;justify-content:center;padding:20px 0;z-index:10}
+.modal-wrap.show{display:flex}
+.modal{background:var(--bg2);border:0.5px solid var(--border);border-radius:14px;padding:24px;width:100%;max-width:520px}
+.modal-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:20px}
+.modal-head h3{font-size:15px;font-weight:500;color:var(--goldl)}
+.modal-close{width:28px;height:28px;border-radius:6px;border:0.5px solid var(--border2);background:rgba(255,255,255,0.04);cursor:pointer;display:flex;align-items:center;justify-content:center;color:var(--muted);font-size:14px}
+.modal-close:hover{background:rgba(255,255,255,0.08);color:var(--text)}
+.modal-footer{display:flex;gap:10px;justify-content:flex-start;margin-top:18px;padding-top:16px;border-top:0.5px solid var(--border2)}
+
+.cal-nav{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}
+.cal-nav h3{font-size:14px;font-weight:500;color:var(--text)}
+.cal-nav-btn{width:28px;height:28px;border-radius:6px;border:0.5px solid var(--border2);background:rgba(255,255,255,0.04);cursor:pointer;display:flex;align-items:center;justify-content:center;color:var(--muted);font-size:12px}
+.cal-nav-btn:hover{background:rgba(255,255,255,0.08);color:var(--text)}
+.cal-days-head{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:3px;margin-bottom:5px}
+.cdh{text-align:center;font-size:10px;color:var(--muted);padding:4px 0}
+.cal-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:3px}
+.cd{background:var(--bg4);border-radius:7px;padding:6px 5px;min-height:58px;font-size:11px;cursor:pointer;border:0.5px solid transparent;transition:.15s}
+.cd:hover{border-color:rgba(184,150,62,.3)}
+.cd.today{border-color:var(--gold);background:rgba(184,150,62,.07)}
+.cd.has-ev{background:rgba(45,107,228,.07)}
+.cd-num{font-size:12px;font-weight:500;color:var(--muted);margin-bottom:3px}
+.cd.today .cd-num{color:var(--gold2)}
+.cd-ev{background:rgba(184,150,62,.2);color:var(--gold2);font-size:9px;padding:1px 4px;border-radius:3px;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cd-ev.court{background:rgba(212,64,64,.2);color:#f09595}
+.cd-ev.meet{background:rgba(45,107,228,.2);color:#85b7eb}
+
+.appt-card{background:var(--bg4);border-radius:9px;padding:14px 16px;margin-bottom:8px;border:0.5px solid var(--border2);display:flex;align-items:center;gap:14px;cursor:pointer;transition:.15s}
+.appt-card:hover{border-color:rgba(184,150,62,.3)}
+.appt-dot{width:10px;height:10px;border-radius:50%;flex-shrink:0}
+.appt-time{font-size:12px;font-weight:500;color:var(--gold2);min-width:55px;text-align:center}
+.appt-info{flex:1;min-width:0}
+.appt-title{font-size:13px;font-weight:500;color:var(--text)}
+.appt-meta{font-size:11px;color:var(--muted);margin-top:2px}
+.appt-actions{display:flex;gap:6px;flex-shrink:0}
+
+.prog-row{margin-bottom:12px}
+.prog-label{display:flex;justify-content:space-between;font-size:11px;color:var(--muted);margin-bottom:4px}
+.prog-bar{background:rgba(255,255,255,0.06);border-radius:3px;height:5px;overflow:hidden}
+.prog-fill{height:100%;border-radius:3px;background:var(--gold);transition:width .4s}
+
+.toast{position:absolute;bottom:20px;left:50%;transform:translateX(-50%);background:var(--bg3);border:0.5px solid rgba(34,163,102,.4);border-radius:8px;padding:10px 18px;font-size:12px;color:#5dcaa5;display:none;white-space:nowrap;z-index:100}
+.toast.show{display:block}
+
+.search-bar{display:flex;gap:8px;margin-bottom:16px}
+.search-bar input,.search-bar select{background:var(--bg4);border:0.5px solid var(--border2);border-radius:8px;padding:8px 12px;font-size:12px;color:var(--text);outline:none}
+.search-bar input{flex:1}
+.search-bar input:focus,.search-bar select:focus{border-color:rgba(184,150,62,.4)}
+</style>
+
+<div class="shell" id="app">
+
+<div class="sb">
+  <div class="sb-head">
+    <div class="logo-wrap">
+      <svg class="logo-svg" viewBox="0 0 42 42" fill="none">
+        <rect width="42" height="42" rx="10" fill="#0d1a2e"/>
+        <rect x="1" y="1" width="40" height="40" rx="9" stroke="#b8963e" stroke-width="1" stroke-opacity=".5"/>
+        <path d="M21 8L25 15H29L26 19.5L27.5 27L21 23.5L14.5 27L16 19.5L13 15H17L21 8Z" fill="none" stroke="#b8963e" stroke-width="1.5" stroke-linejoin="round"/>
+        <path d="M14 32H28" stroke="#b8963e" stroke-width="1.5" stroke-linecap="round"/>
+        <path d="M17 35H25" stroke="#b8963e" stroke-width="1" stroke-linecap="round" opacity=".5"/>
+        <circle cx="21" cy="18" r="3" fill="#b8963e" opacity=".8"/>
+      </svg>
+      <div class="logo-text">
+        <h1>مكتب العدل للمحاماة</h1>
+        <p>LEGAL OFFICE SYSTEM</p>
+      </div>
+    </div>
+    <div class="office-tag">Ahmed Khaled Alfky — المطوّر</div>
+  </div>
+
+  <div class="nav-grp">
+    <div class="nav-grp-title">الرئيسية</div>
+    <div class="ni on" onclick="go('dash',this)">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
+      لوحة التحكم
+    </div>
+  </div>
+  <div class="nav-grp">
+    <div class="nav-grp-title">إدارة الملفات</div>
+    <div class="ni" onclick="go('clients',this)">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="9" cy="7" r="4"/><path d="M3 21v-2a4 4 0 014-4h4a4 4 0 014 4v2"/><path d="M16 3.13a4 4 0 010 7.75"/><path d="M21 21v-2a4 4 0 00-3-3.87"/></svg>
+      الموكلون <span class="badge-count" id="cnt-clients">4</span>
+    </div>
+    <div class="ni" onclick="go('cases',this)">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M22 19a2 2 0 01-2 2H4a2 2 0 01-2-2V5a2 2 0 012-2h5l2 3h9a2 2 0 012 2z"/></svg>
+      القضايا <span class="badge-count">5</span>
+    </div>
+    <div class="ni" onclick="go('docs',this)">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+      المستندات
+    </div>
+  </div>
+  <div class="nav-grp">
+    <div class="nav-grp-title">الجدول والمالية</div>
+    <div class="ni" onclick="go('appts',this)">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+      المواعيد <span class="badge-count" id="cnt-appts">5</span>
+    </div>
+    <div class="ni" onclick="go('sessions',this)">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+      الجلسات
+    </div>
+    <div class="ni" onclick="go('fin',this)">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 000 7h5a3.5 3.5 0 010 7H6"/></svg>
+      النظام المالي
+    </div>
+  </div>
+  <div class="nav-grp">
+    <div class="nav-grp-title">الذكاء والمكتبة</div>
+    <div class="ni" onclick="go('lib',this)">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 19.5A2.5 2.5 0 016.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 014 19.5v-15A2.5 2.5 0 016.5 2z"/></svg>
+      المكتبة القانونية
+    </div>
+    <div class="ni" onclick="go('ai',this)">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 2a4 4 0 014 4v1h1a2 2 0 012 2v2a2 2 0 01-2 2h-1v1a4 4 0 01-4 4H8a4 4 0 01-4-4v-1H3a2 2 0 01-2-2V9a2 2 0 012-2h1V6a4 4 0 014-4h4z"/><circle cx="9" cy="11" r="1" fill="currentColor"/><circle cx="15" cy="11" r="1" fill="currentColor"/></svg>
+      أدوات الذكاء
+    </div>
+  </div>
+
+  <div class="sb-user">
+    <div class="ava">AK</div>
+    <div class="u-info">
+      <div class="u-name">أحمد خالد الفقي</div>
+      <div class="u-role">مدير النظام</div>
+    </div>
+  </div>
+</div>
+
+<div class="main">
+  <div class="topbar">
+    <div class="tb-left">
+      <div class="tb-title" id="tb-title">لوحة التحكم</div>
+      <div class="tb-breadcrumb" id="tb-crumb">النظام الرئيسي</div>
+    </div>
+    <div class="tb-right">
+      <div class="date-chip" id="date-chip"></div>
+      <div class="tb-btn" title="إشعارات">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M18 8A6 6 0 006 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 01-3.46 0"/></svg>
+      </div>
+      <div class="tb-btn" title="إعدادات">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 010 2.83 2 2 0 01-2.83 0l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 01-4 0v-.09A1.65 1.65 0 009 19.4a1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 01-2.83-2.83l.06-.06A1.65 1.65 0 004.68 15a1.65 1.65 0 00-1.51-1H3a2 2 0 010-4h.09A1.65 1.65 0 004.6 9a1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 012.83-2.83l.06.06A1.65 1.65 0 009 4.68a1.65 1.65 0 001-1.51V3a2 2 0 014 0v.09a1.65 1.65 0 001 1.51 1.65 1.65 0 001.82-.33l.06-.06a2 2 0 012.83 2.83l-.06.06A1.65 1.65 0 0019.4 9a1.65 1.65 0 001.51 1H21a2 2 0 010 4h-.09a1.65 1.65 0 00-1.51 1z"/></svg>
+      </div>
+    </div>
+  </div>
+
+  <div class="content" style="position:relative">
+    <div class="toast" id="toast"></div>
+
+    <!-- DASHBOARD -->
+    <div class="pg on" id="pg-dash">
+      <div class="sc-grid">
+        <div class="sc gold"><div class="sc-label">الموكلون</div><div class="sc-val" id="d-clients">4</div><div class="sc-sub">عميل مسجل</div></div>
+        <div class="sc blue"><div class="sc-label">القضايا النشطة</div><div class="sc-val">5</div><div class="sc-sub">من أصل 12 قضية</div></div>
+        <div class="sc green"><div class="sc-label">إيرادات أبريل</div><div class="sc-val" style="font-size:20px;color:#5dcaa5">48,500</div><div class="sc-sub">جنيه مصري</div></div>
+        <div class="sc red"><div class="sc-label">المواعيد اليوم</div><div class="sc-val" id="d-today">3</div><div class="sc-sub">موعد مجدول</div></div>
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:18px">
+        <div class="card">
+          <div class="ch"><h3>آخر الموكلين</h3><button class="btn btn-outline btn-sm" onclick="go('clients',document.querySelector('[onclick*=clients]'))">عرض الكل</button></div>
+          <div id="dash-clients-list"></div>
+        </div>
+        <div class="card">
+          <div class="ch"><h3>مواعيد اليوم</h3><button class="btn btn-outline btn-sm" onclick="go('appts',document.querySelector('[onclick*=appts]'))">عرض الكل</button></div>
+          <div id="dash-appts-list"></div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="ch"><h3>تحصيل الأتعاب</h3></div>
+        <div id="fin-prog"></div>
+      </div>
+    </div>
+
+    <!-- CLIENTS -->
+    <div class="pg" id="pg-clients">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:18px">
+        <div><div style="font-size:18px;font-weight:500;color:var(--goldl)">الموكلون</div><div style="font-size:11px;color:var(--muted);margin-top:2px">إدارة قاعدة بيانات الموكلين</div></div>
+        <button class="btn btn-gold" onclick="openModal('add-client')">+ إضافة موكل جديد</button>
+      </div>
+      <div class="search-bar">
+        <input type="text" placeholder="بحث بالاسم أو الرقم القومي..." oninput="filterClients(this.value)">
+        <select onchange="filterClients()"><option value="">كل الموكلين</option><option value="active">نشط</option><option value="pending">معلق</option></select>
+      </div>
+      <div class="card"><div id="clients-tbl"></div></div>
+
+      <div class="modal-wrap" id="modal-add-client">
+        <div class="modal">
+          <div class="modal-head"><h3 id="client-modal-title">إضافة موكل جديد</h3><div class="modal-close" onclick="closeModal('add-client')">✕</div></div>
+          <input type="hidden" id="edit-client-id">
+          <div class="form-row">
+            <div class="field"><label>الاسم الكامل *</label><input id="cl-name" placeholder="محمد أحمد السيد"></div>
+            <div class="field"><label>الرقم القومي *</label><input id="cl-nid" placeholder="29901150105432"></div>
+          </div>
+          <div class="form-row">
+            <div class="field"><label>رقم الهاتف</label><input id="cl-phone" placeholder="01012345678"></div>
+            <div class="field"><label>البريد الإلكتروني</label><input id="cl-email" placeholder="example@email.com" style="direction:ltr"></div>
+          </div>
+          <div class="form-row full"><div class="field"><label>العنوان</label><input id="cl-addr" placeholder="القاهرة، مصر الجديدة"></div></div>
+          <div style="font-size:11px;color:var(--gold);margin:12px 0 8px;padding-bottom:8px;border-bottom:0.5px solid var(--border2)">بيانات التوكيل</div>
+          <div class="form-row">
+            <div class="field"><label>رقم التوكيل</label><input id="cl-poa-num" placeholder="12345/2024"></div>
+            <div class="field"><label>نوع التوكيل</label><select id="cl-poa-type"><option value="general">عام</option><option value="special">خاص</option><option value="limited">محدود</option></select></div>
+          </div>
+          <div class="form-row">
+            <div class="field"><label>جهة الإصدار</label><input id="cl-poa-auth" placeholder="الشهر العقاري"></div>
+            <div class="field"><label>تاريخ الإصدار</label><input id="cl-poa-date" type="date"></div>
+          </div>
+          <div class="modal-footer">
+            <button class="btn btn-gold" onclick="saveClient()">حفظ الموكل</button>
+            <button class="btn btn-outline" onclick="closeModal('add-client')">إلغاء</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- CASES -->
+    <div class="pg" id="pg-cases">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:18px">
+        <div><div style="font-size:18px;font-weight:500;color:var(--goldl)">القضايا</div><div style="font-size:11px;color:var(--muted);margin-top:2px">إدارة وتتبع القضايا</div></div>
+        <button class="btn btn-gold" onclick="openModal('add-case')">+ قضية جديدة</button>
+      </div>
+      <div class="search-bar">
+        <input type="text" placeholder="بحث برقم القضية أو اسم الموكل...">
+        <select><option>كل الحالات</option><option>نشطة</option><option>مغلقة</option><option>تنتظر مستندات</option></select>
+        <select><option>كل الأنواع</option><option>مدنية</option><option>جنائية</option><option>أسرة</option><option>تجارية</option><option>إدارية</option></select>
+      </div>
+      <div class="card"><div class="tbl-wrap" style="overflow-x:auto"><table class="tbl"><thead><tr><th>رقم القضية</th><th>الموكل</th><th>الخصم</th><th>المحكمة</th><th>النوع</th><th>الحالة</th><th>الجلسة القادمة</th><th>إجراءات</th></tr></thead><tbody id="cases-tbody"><tr><td style="color:var(--gold2)">CASE-2024-083</td><td>محمد أحمد السيد</td><td>شركة النيل للتجارة</td><td>القاهرة الابتدائية</td><td><span class="badge bb">مدنية</span></td><td><span class="badge bg">نشطة</span></td><td>15 أبريل</td><td><div class="act"><span class="act-btn edit">تعديل</span><span class="act-btn">عرض</span><span class="act-btn del">حذف</span></div></td></tr><tr><td style="color:var(--gold2)">CASE-2024-079</td><td>سمر علي حسن</td><td>—</td><td>الجيزة — الأسرة</td><td><span class="badge" style="background:rgba(212,83,126,.18);color:#ed93b1">أسرة</span></td><td><span class="badge by">مستندات</span></td><td>—</td><td><div class="act"><span class="act-btn edit">تعديل</span><span class="act-btn">عرض</span><span class="act-btn del">حذف</span></div></td></tr><tr><td style="color:var(--gold2)">CASE-2024-071</td><td>خالد إبراهيم نور</td><td>محمود الفقي</td><td>الاستئناف — القاهرة</td><td><span class="badge bgold">تجارية</span></td><td><span class="badge bg">نشطة</span></td><td>20 أبريل</td><td><div class="act"><span class="act-btn edit">تعديل</span><span class="act-btn">عرض</span><span class="act-btn del">حذف</span></div></td></tr><tr><td style="color:var(--gold2)">CASE-2024-048</td><td>أميرة حسين الغزالي</td><td>علي سالم</td><td>جنوب القاهرة</td><td><span class="badge br">جنائية</span></td><td><span class="badge bg">نشطة</span></td><td>18 أبريل</td><td><div class="act"><span class="act-btn edit">تعديل</span><span class="act-btn">عرض</span><span class="act-btn del">حذف</span></div></td></tr><tr><td style="color:var(--gold2)">CASE-2024-055</td><td>طارق عبد الرحمن</td><td>وزارة المالية</td><td>مجلس الدولة</td><td><span class="badge bb">إدارية</span></td><td><span class="badge br">مغلقة</span></td><td>—</td><td><div class="act"><span class="act-btn">عرض</span></div></td></tr></tbody></table></div></div>
+
+      <div class="modal-wrap" id="modal-add-case">
+        <div class="modal">
+          <div class="modal-head"><h3>إضافة قضية جديدة</h3><div class="modal-close" onclick="closeModal('add-case')">✕</div></div>
+          <div class="form-row">
+            <div class="field"><label>الموكل *</label><select id="case-client"><option value="">اختر الموكل</option></select></div>
+            <div class="field"><label>نوع القضية</label><select id="case-type"><option>مدنية</option><option>جنائية</option><option>أسرة</option><option>تجارية</option><option>إدارية</option><option>أخرى</option></select></div>
+          </div>
+          <div class="form-row">
+            <div class="field"><label>اسم الخصم</label><input id="case-opp" placeholder="اسم الخصم أو الجهة"></div>
+            <div class="field"><label>المحكمة</label><input id="case-court" placeholder="محكمة القاهرة الابتدائية"></div>
+          </div>
+          <div class="form-row">
+            <div class="field"><label>الحالة</label><select id="case-status"><option value="active">نشطة</option><option value="pending">تنتظر مستندات</option><option value="closed">مغلقة</option></select></div>
+            <div class="field"><label>تاريخ الجلسة القادمة</label><input id="case-next" type="date"></div>
+          </div>
+          <div class="form-row full"><div class="field"><label>ملاحظات</label><textarea id="case-notes" placeholder="ملاحظات حول القضية..."></textarea></div></div>
+          <div class="modal-footer">
+            <button class="btn btn-gold" onclick="saveCase()">حفظ القضية</button>
+            <button class="btn btn-outline" onclick="closeModal('add-case')">إلغاء</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- APPOINTMENTS -->
+    <div class="pg" id="pg-appts">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:18px">
+        <div><div style="font-size:18px;font-weight:500;color:var(--goldl)">المواعيد</div><div style="font-size:11px;color:var(--muted);margin-top:2px">جدول المواعيد والجلسات</div></div>
+        <button class="btn btn-gold" onclick="openModal('add-appt')">+ موعد جديد</button>
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1.3fr;gap:16px">
+        <div class="card">
+          <div class="cal-nav">
+            <div class="cal-nav-btn" onclick="changeMonth(-1)">›</div>
+            <h3 id="cal-month-label">أبريل 2025</h3>
+            <div class="cal-nav-btn" onclick="changeMonth(1)">‹</div>
+          </div>
+          <div class="cal-days-head"><div class="cdh">أحد</div><div class="cdh">اثنين</div><div class="cdh">ثلاثاء</div><div class="cdh">أربعاء</div><div class="cdh">خميس</div><div class="cdh">جمعة</div><div class="cdh">سبت</div></div>
+          <div class="cal-grid" id="cal-grid"></div>
+        </div>
+        <div class="card">
+          <div class="ch"><h3 id="appt-list-title">جميع المواعيد</h3><button class="btn btn-outline btn-sm" onclick="renderAppts()">كل المواعيد</button></div>
+          <div id="appt-list"></div>
+        </div>
+      </div>
+
+      <div class="modal-wrap" id="modal-add-appt">
+        <div class="modal">
+          <div class="modal-head"><h3 id="appt-modal-title">إضافة موعد جديد</h3><div class="modal-close" onclick="closeModal('add-appt')">✕</div></div>
+          <input type="hidden" id="edit-appt-id">
+          <div class="form-row full"><div class="field"><label>عنوان الموعد *</label><input id="appt-title" placeholder="جلسة محكمة / اجتماع موكل..."></div></div>
+          <div class="form-row">
+            <div class="field"><label>التاريخ *</label><input id="appt-date" type="date"></div>
+            <div class="field"><label>الوقت *</label><input id="appt-time" type="time" value="09:00"></div>
+          </div>
+          <div class="form-row">
+            <div class="field"><label>الموكل</label><select id="appt-client"><option value="">بدون موكل</option></select></div>
+            <div class="field"><label>نوع الموعد</label><select id="appt-type"><option value="court">جلسة محكمة</option><option value="meet">اجتماع موكل</option><option value="consult">استشارة</option><option value="arbitration">تحكيم</option><option value="internal">داخلي</option><option value="other">أخرى</option></select></div>
+          </div>
+          <div class="form-row full"><div class="field"><label>المكان</label><input id="appt-loc" placeholder="محكمة القاهرة / مكتب المحاماة..."></div></div>
+          <div class="form-row full"><div class="field"><label>ملاحظات</label><textarea id="appt-notes" placeholder="تفاصيل إضافية عن الموعد..."></textarea></div></div>
+          <div class="modal-footer">
+            <button class="btn btn-gold" onclick="saveAppt()">حفظ الموعد</button>
+            <button class="btn btn-danger btn-sm" id="del-appt-btn" style="display:none" onclick="delAppt()">حذف الموعد</button>
+            <button class="btn btn-outline" onclick="closeModal('add-appt')">إلغاء</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SESSIONS -->
+    <div class="pg" id="pg-sessions">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:18px">
+        <div><div style="font-size:18px;font-weight:500;color:var(--goldl)">الجلسات القضائية</div></div>
+        <button class="btn btn-gold">+ جلسة جديدة</button>
+      </div>
+      <div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-bottom:18px">
+        <div class="sc gold"><div class="sc-label">هذا الأسبوع</div><div class="sc-val">11</div></div>
+        <div class="sc blue"><div class="sc-label">اليوم</div><div class="sc-val">3</div></div>
+        <div class="sc green"><div class="sc-label">هذا الشهر</div><div class="sc-val">38</div></div>
+      </div>
+      <div class="card"><div style="overflow-x:auto"><table class="tbl"><thead><tr><th>التاريخ</th><th>الوقت</th><th>القضية</th><th>الموكل</th><th>المحكمة</th><th>الحالة</th><th>ملاحظات</th></tr></thead><tbody><tr><td>1 أبريل</td><td>10:00 ص</td><td style="color:var(--gold2)">CASE-083</td><td>محمد أحمد</td><td>القاهرة</td><td><span class="badge bg">اليوم</span></td><td>جلسة استماع</td></tr><tr><td>3 أبريل</td><td>9:00 ص</td><td style="color:var(--gold2)">CASE-071</td><td>خالد نور</td><td>الاستئناف</td><td><span class="badge bb">قادمة</span></td><td>تقديم مستندات</td></tr><tr><td>15 أبريل</td><td>10:00 ص</td><td style="color:var(--gold2)">CASE-083</td><td>محمد أحمد</td><td>القاهرة</td><td><span class="badge bb">قادمة</span></td><td>صدور حكم</td></tr><tr><td>18 أبريل</td><td>12:00 م</td><td style="color:var(--gold2)">CASE-048</td><td>أميرة الغزالي</td><td>جنوب القاهرة</td><td><span class="badge bb">قادمة</span></td><td>دفاع</td></tr></tbody></table></div></div>
+    </div>
+
+    <!-- DOCS -->
+    <div class="pg" id="pg-docs">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:18px">
+        <div><div style="font-size:18px;font-weight:500;color:var(--goldl)">المستندات</div></div>
+        <button class="btn btn-gold">رفع مستند</button>
+      </div>
+      <div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-bottom:18px">
+        <div class="sc gold"><div class="sc-label">إجمالي</div><div class="sc-val">634</div></div>
+        <div class="sc blue"><div class="sc-label">هذا الشهر</div><div class="sc-val">47</div></div>
+        <div class="sc red"><div class="sc-label">مطلوبة</div><div class="sc-val">12</div></div>
+      </div>
+      <div class="card"><div style="overflow-x:auto"><table class="tbl"><thead><tr><th>اسم المستند</th><th>القضية</th><th>التصنيف</th><th>الحجم</th><th>الحالة</th><th>إجراءات</th></tr></thead><tbody><tr><td>صحيفة دعوى مدنية.pdf</td><td style="color:var(--gold2)">CASE-083</td><td>صحيفة دعوى</td><td>1.2 MB</td><td><span class="badge bg">موثق</span></td><td><div class="act"><span class="act-btn">عرض</span><span class="act-btn">تنزيل</span></div></td></tr><tr><td>عقد البيع — نور.pdf</td><td style="color:var(--gold2)">CASE-071</td><td>عقد</td><td>850 KB</td><td><span class="badge bg">موثق</span></td><td><div class="act"><span class="act-btn">عرض</span><span class="act-btn">تنزيل</span></div></td></tr><tr><td>توكيل رسمي.pdf</td><td style="color:var(--gold2)">CASE-048</td><td>توكيل</td><td>450 KB</td><td><span class="badge br">مطلوب</span></td><td><div class="act"><span class="act-btn">رفع</span></div></td></tr></tbody></table></div></div>
+    </div>
+
+    <!-- FINANCIAL -->
+    <div class="pg" id="pg-fin">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:18px">
+        <div><div style="font-size:18px;font-weight:500;color:var(--goldl)">النظام المالي</div></div>
+        <button class="btn btn-gold">+ قيد مالي</button>
+      </div>
+      <div class="sc-grid">
+        <div class="sc gold"><div class="sc-label">الإيرادات</div><div class="sc-val" style="font-size:20px;color:var(--gold2)">48,500</div><div class="sc-sub">جنيه — أبريل</div></div>
+        <div class="sc red"><div class="sc-label">المصروفات</div><div class="sc-val" style="font-size:20px;color:#f09595">8,200</div><div class="sc-sub">جنيه — أبريل</div></div>
+        <div class="sc green"><div class="sc-label">صافي الأرباح</div><div class="sc-val" style="font-size:20px;color:#5dcaa5">40,300</div><div class="sc-sub">جنيه — أبريل</div></div>
+        <div class="sc blue"><div class="sc-label">مستحق التحصيل</div><div class="sc-val" style="font-size:20px;color:#85b7eb">15,000</div><div class="sc-sub">جنيه معلق</div></div>
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px">
+        <div class="card">
+          <div class="ch"><h3>آخر المعاملات</h3></div>
+          <div style="font-size:13px">
+            <div style="display:flex;justify-content:space-between;padding:10px 0;border-bottom:0.5px solid rgba(255,255,255,0.04)"><div><div>دفعة — محمد أحمد</div><div style="font-size:10px;color:var(--muted)">31 مارس</div></div><div style="color:#5dcaa5;font-weight:500">+5,000</div></div>
+            <div style="display:flex;justify-content:space-between;padding:10px 0;border-bottom:0.5px solid rgba(255,255,255,0.04)"><div><div>أتعاب — خالد نور</div><div style="font-size:10px;color:var(--muted)">29 مارس</div></div><div style="color:#5dcaa5;font-weight:500">+12,000</div></div>
+            <div style="display:flex;justify-content:space-between;padding:10px 0;border-bottom:0.5px solid rgba(255,255,255,0.04)"><div><div>إيجار المكتب</div><div style="font-size:10px;color:var(--muted)">28 مارس</div></div><div style="color:#f09595;font-weight:500">-3,500</div></div>
+            <div style="display:flex;justify-content:space-between;padding:10px 0"><div><div>دفعة — أميرة الغزالي</div><div style="font-size:10px;color:var(--muted)">25 مارس</div></div><div style="color:#5dcaa5;font-weight:500">+8,000</div></div>
+          </div>
+        </div>
+        <div class="card"><div class="ch"><h3>نسبة التحصيل</h3></div><div id="fin-prog2"></div></div>
+      </div>
+    </div>
+
+    <!-- LIBRARY -->
+    <div class="pg" id="pg-lib">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:18px">
+        <div><div style="font-size:18px;font-weight:500;color:var(--goldl)">المكتبة القانونية</div></div>
+        <button class="btn btn-gold">+ إضافة مقال</button>
+      </div>
+      <div class="search-bar">
+        <input type="text" id="lib-q" placeholder="ابحث في المكتبة القانونية...">
+        <select><option>كل التصنيفات</option><option>قانون مدني</option><option>قانون جنائي</option><option>قانون أسرة</option><option>قانون تجاري</option></select>
+        <button class="btn btn-gold" onclick="searchLib()">بحث ذكي</button>
+      </div>
+      <div id="lib-res">
+        <div style="background:var(--bg4);border-radius:9px;padding:14px 16px;margin-bottom:8px;border:0.5px solid var(--border2)"><div style="font-size:13px;font-weight:500;margin-bottom:4px">المادة 163 — المسئولية التقصيرية</div><div style="font-size:12px;color:var(--muted);line-height:1.6">كل خطأ سبب ضرراً للغير يلزم من ارتكبه بالتعويض. ويشترط لذلك توافر الخطأ والضرر والعلاقة السببية.</div><div style="display:flex;gap:6px;margin-top:8px"><span class="badge bb">قانون مدني</span><span class="badge bgold">م. 163</span></div></div>
+        <div style="background:var(--bg4);border-radius:9px;padding:14px 16px;margin-bottom:8px;border:0.5px solid var(--border2)"><div style="font-size:13px;font-weight:500;margin-bottom:4px">المادة 89 — انعقاد العقد</div><div style="font-size:12px;color:var(--muted);line-height:1.6">ينعقد العقد بمجرد تبادل الطرفين التعبير عن إرادتين متطابقتين مع مراعاة ما يقرره القانون من أوضاع معينة.</div><div style="display:flex;gap:6px;margin-top:8px"><span class="badge bb">قانون مدني</span><span class="badge bgold">م. 89</span></div></div>
+        <div style="background:var(--bg4);border-radius:9px;padding:14px 16px;margin-bottom:8px;border:0.5px solid var(--border2)"><div style="font-size:13px;font-weight:500;margin-bottom:4px">المادة 304 — مبدأ الشك</div><div style="font-size:12px;color:var(--muted);line-height:1.6">لا يُحكم بالإدانة إلا على أساس الجزم واليقين ولا يكفي مجرد الاحتمال. كل شك يُفسَّر لصالح المتهم.</div><div style="display:flex;gap:6px;margin-top:8px"><span class="badge br">قانون جنائي</span></div></div>
+      </div>
+    </div>
+
+    <!-- AI -->
+    <div class="pg" id="pg-ai">
+      <div style="margin-bottom:18px"><div style="font-size:18px;font-weight:500;color:var(--goldl)">أدوات الذكاء الاصطناعي</div></div>
+      <div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-bottom:18px">
+        <div style="background:var(--bg3);border:0.5px solid var(--border);border-radius:10px;padding:14px;cursor:pointer" onclick="setTool('صحيفة دعوى','أنشئ صحيفة دعوى احترافية — أدخل بيانات الموكل والقضية والمحكمة.')"><div style="font-size:13px;font-weight:500;color:var(--gold2);margin-bottom:4px">توليد صحيفة دعوى</div><div style="font-size:11px;color:var(--muted)">توليد تلقائي بالبيانات</div></div>
+        <div style="background:var(--bg3);border:0.5px solid var(--border);border-radius:10px;padding:14px;cursor:pointer" onclick="setTool('مذكرة قانونية','أنشئ مذكرة قانونية احترافية — أدخل القضية والدفوع المطلوبة.')"><div style="font-size:13px;font-weight:500;color:var(--gold2);margin-bottom:4px">توليد مذكرة قانونية</div><div style="font-size:11px;color:var(--muted)">مذكرات ودفوع</div></div>
+        <div style="background:var(--bg3);border:0.5px solid var(--border);border-radius:10px;padding:14px;cursor:pointer" onclick="setTool('عقد','أنشئ عقداً قانونياً — حدد النوع: بيع / إيجار / شراكة / توريد.')"><div style="font-size:13px;font-weight:500;color:var(--gold2);margin-bottom:4px">توليد عقد</div><div style="font-size:11px;color:var(--muted)">عقود متخصصة</div></div>
+        <div style="background:var(--bg3);border:0.5px solid var(--border);border-radius:10px;padding:14px;cursor:pointer" onclick="setTool('تلخيص قضية','أدخل رقم القضية أو الوقائع وسأقدم تلخيصاً شاملاً مع التوصيات.')"><div style="font-size:13px;font-weight:500;color:var(--gold2);margin-bottom:4px">تلخيص القضية</div><div style="font-size:11px;color:var(--muted)">ملخص + توصيات</div></div>
+        <div style="background:var(--bg3);border:0.5px solid var(--border);border-radius:10px;padding:14px;cursor:pointer" onclick="setTool('بحث قانوني','اكتب موضوعك وسأبحث في المكتبة القانونية الكاملة بالذكاء الاصطناعي.')"><div style="font-size:13px;font-weight:500;color:var(--gold2);margin-bottom:4px">بحث قانوني ذكي</div><div style="font-size:11px;color:var(--muted)">بحث دلالي متقدم</div></div>
+        <div style="background:var(--bg3);border:0.5px solid var(--border);border-radius:10px;padding:14px;cursor:pointer" onclick="setTool('تحليل مستند','الصق نص المستند أو أدخل بياناته وسأحلل أهم البنود القانونية.')"><div style="font-size:13px;font-weight:500;color:var(--gold2);margin-bottom:4px">تحليل مستند</div><div style="font-size:11px;color:var(--muted)">استخراج البنود</div></div>
+      </div>
+      <div class="card">
+        <div class="ch"><h3 id="ai-tool-lbl">المساعد القانوني الذكي</h3><div style="display:flex;align-items:center;gap:8px"><div style="width:7px;height:7px;border-radius:50%;background:#22a366"></div><span style="font-size:11px;color:var(--muted)">متصل</span></div></div>
+        <div style="background:var(--bg4);border-radius:8px;padding:14px;min-height:110px;margin-bottom:10px" id="ai-chat"><div style="background:rgba(184,150,62,.08);border:0.5px solid var(--border);border-radius:7px;padding:12px;font-size:12.5px;color:var(--text);line-height:1.7" id="ai-msg">مرحباً! أنا مساعدك القانوني الذكي. اختر أداة من الأعلى أو اكتب طلبك مباشرة.</div></div>
+        <div style="display:flex;gap:8px">
+          <input style="flex:1;background:var(--bg4);border:0.5px solid var(--border2);border-radius:8px;padding:10px 14px;font-size:13px;color:var(--text);outline:none" id="ai-in" placeholder="اكتب طلبك القانوني هنا..." onkeydown="if(event.key==='Enter')sendAI()">
+          <button class="btn btn-gold" onclick="sendAI()">إرسال</button>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+</div>
+
+<script>
+const months_ar = ['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'];
+const days_ar = ['الأحد','الاثنين','الثلاثاء','الأربعاء','الخميس','الجمعة','السبت'];
+
+let calYear = 2025, calMonth = 3;
+
+let clients = [
+  {id:'CLT-001',name:'محمد أحمد السيد',nid:'29901150105432',phone:'01012345678',email:'m.ahmed@email.com',addr:'القاهرة، مصر الجديدة',poa_num:'12345/2024',poa_type:'general',poa_auth:'الشهر العقاري',poa_date:'2024-01-15'},
+  {id:'CLT-002',name:'سمر علي حسن',nid:'30005240303216',phone:'01198765432',email:'samar@email.com',addr:'الجيزة، الهرم',poa_num:'67890/2024',poa_type:'special',poa_auth:'توثيق القاهرة',poa_date:'2024-03-10'},
+  {id:'CLT-003',name:'خالد إبراهيم نور',nid:'28812010204871',phone:'01234567890',email:'khaled@email.com',addr:'القاهرة، مدينة نصر',poa_num:'11223/2023',poa_type:'general',poa_auth:'الشهر العقاري',poa_date:'2023-11-20'},
+  {id:'CLT-004',name:'أميرة حسين الغزالي',nid:'29705150202345',phone:'01098765432',email:'amira@email.com',addr:'القاهرة، الزمالك',poa_num:'44556/2024',poa_type:'limited',poa_auth:'توثيق الجيزة',poa_date:'2024-02-05'},
+];
+
+let appointments = [
+  {id:'APT-001',title:'جلسة محكمة — CASE-083',date:'2025-04-01',time:'10:00',client:'CLT-001',type:'court',loc:'محكمة القاهرة الابتدائية',notes:'جلسة استماع'},
+  {id:'APT-002',title:'اجتماع مع محمد أحمد',date:'2025-04-01',time:'14:00',client:'CLT-001',type:'meet',loc:'مكتب المحاماة',notes:'مناقشة سير القضية'},
+  {id:'APT-003',title:'مراجعة عقد شراكة',date:'2025-04-02',time:'11:00',client:'CLT-003',type:'internal',loc:'مكتب المحاماة',notes:''},
+  {id:'APT-004',title:'جلسة تحكيم تجاري',date:'2025-04-03',time:'09:00',client:'CLT-003',type:'arbitration',loc:'غرفة التجارة',notes:''},
+  {id:'APT-005',title:'استشارة قانونية',date:'2025-04-08',time:'15:00',client:'CLT-004',type:'consult',loc:'مكتب المحاماة',notes:''},
+];
+
+function showToast(msg){const t=document.getElementById('toast');t.textContent=msg;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2500)}
+
+function go(id, el) {
+  document.querySelectorAll('.pg').forEach(p=>p.classList.remove('on'));
+  document.querySelectorAll('.ni').forEach(n=>n.classList.remove('on'));
+  document.getElementById('pg-'+id).classList.add('on');
+  if(el) el.classList.add('on');
+  const titles={dash:'لوحة التحكم',clients:'الموكلون',cases:'القضايا',appts:'المواعيد',sessions:'الجلسات',docs:'المستندات',fin:'النظام المالي',lib:'المكتبة القانونية',ai:'أدوات الذكاء'};
+  document.getElementById('tb-title').textContent = titles[id]||id;
+  document.getElementById('tb-crumb').textContent = 'النظام / '+(titles[id]||id);
+  if(id==='appts') buildCal();
+  if(id==='clients') renderClientsTable();
+  if(id==='dash') renderDash();
+}
+
+function openModal(id){document.getElementById('modal-'+id).classList.add('show')}
+function closeModal(id){document.getElementById('modal-'+id).classList.remove('show')}
+
+function getInitials(name){const p=name.trim().split(' ');return p.length>=2?p[0][0]+p[1][0]:p[0].substring(0,2)}
+function clientName(id){const c=clients.find(x=>x.id===id);return c?c.name:'—'}
+function typeBadge(t){const m={court:'<span class="badge br">محكمة</span>',meet:'<span class="badge bb">اجتماع</span>',consult:'<span class="badge bg">استشارة</span>',arbitration:'<span class="badge bgold">تحكيم</span>',internal:'<span class="badge by">داخلي</span>',other:'<span class="badge" style="background:rgba(255,255,255,.07);color:var(--muted)">أخرى</span>'};return m[t]||m.other}
+function typeColor(t){return {court:'#e24b4a',meet:'#378add',consult:'#22a366',arbitration:'#b8963e',internal:'#ba7517',other:'#888'}[t]||'#888'}
+
+function renderDash(){
+  document.getElementById('d-clients').textContent=clients.length;
+  document.getElementById('cnt-clients').textContent=clients.length;
+  const today=new Date().toISOString().split('T')[0];
+  const todayApts=appointments.filter(a=>a.date===today);
+  document.getElementById('d-today').textContent=todayApts.length||appointments.filter(a=>a.date==='2025-04-01').length;
+  let cl='';
+  clients.slice(-4).reverse().forEach(c=>{
+    const ini=getInitials(c.name);
+    const colors=['#b8963e','#2d6be4','#22a366','#d44040'];
+    const col=colors[clients.indexOf(c)%4];
+    cl+=`<div class="li"><div class="li-av" style="background:${col}22;color:${col}">${ini}</div><div class="li-info"><div class="li-name">${c.name}</div><div class="li-sub">${c.phone} · ${c.poa_type==='general'?'توكيل عام':c.poa_type==='special'?'توكيل خاص':'توكيل محدود'}</div></div><div class="li-end"><span class="badge bg">نشط</span></div></div>`;
+  });
+  document.getElementById('dash-clients-list').innerHTML=cl||'<div style="font-size:12px;color:var(--muted);padding:10px 0">لا يوجد موكلون</div>';
+  const apts=appointments.slice(0,4);
+  let al='';
+  apts.forEach(a=>{al+=`<div class="li"><div class="li-av" style="background:${typeColor(a.type)}22;color:${typeColor(a.type)};font-size:10px;font-weight:500">${a.time}</div><div class="li-info"><div class="li-name">${a.title}</div><div class="li-sub">${a.date} · ${a.loc||'—'}</div></div><div class="li-end">${typeBadge(a.type)}</div></div>`;});
+  document.getElementById('dash-appts-list').innerHTML=al;
+  const prog=[{name:'محمد أحمد',val:70},{name:'خالد نور',val:100},{name:'سمر حسن',val:40},{name:'أميرة الغزالي',val:85}];
+  let p='';
+  prog.forEach(x=>{p+=`<div class="prog-row"><div class="prog-label"><span>${x.name}</span><span style="color:var(--gold2)">${x.val}%</span></div><div class="prog-bar"><div class="prog-fill" style="width:${x.val}%"></div></div></div>`;});
+  document.getElementById('fin-prog').innerHTML=p;
+  if(document.getElementById('fin-prog2'))document.getElementById('fin-prog2').innerHTML=p;
+}
+
+function renderClientsTable(){
+  const colors=['#b8963e','#2d6be4','#22a366','#d44040','#7f77dd','#1d9e75'];
+  let h=`<div style="overflow-x:auto"><table class="tbl"><thead><tr><th>رقم الموكل</th><th>الاسم</th><th>الرقم القومي</th><th>الهاتف</th><th>التوكيل</th><th>إجراءات</th></tr></thead><tbody>`;
+  if(!clients.length) h+=`<tr><td colspan="6" style="text-align:center;color:var(--muted);padding:20px">لا يوجد موكلون — أضف موكلاً جديداً</td></tr>`;
+  clients.forEach((c,i)=>{
+    const col=colors[i%6];const ini=getInitials(c.name);
+    const pt=c.poa_type==='general'?'عام':c.poa_type==='special'?'خاص':'محدود';
+    h+=`<tr><td style="color:var(--gold2)">${c.id}</td><td><div style="display:flex;align-items:center;gap:8px"><div style="width:28px;height:28px;border-radius:50%;background:${col}22;color:${col};display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:500;flex-shrink:0">${ini}</div>${c.name}</div></td><td style="font-family:monospace;font-size:11px">${c.nid}</td><td>${c.phone}</td><td><span class="badge bb">${pt}</span></td><td><div class="act"><span class="act-btn edit" onclick="editClient('${c.id}')">تعديل</span><span class="act-btn del" onclick="delClient('${c.id}')">حذف</span></div></td></tr>`;
+  });
+  h+=`</tbody></table></div>`;
+  document.getElementById('clients-tbl').innerHTML=h;
+  document.getElementById('cnt-clients').textContent=clients.length;
+  const sel=document.getElementById('case-client');
+  const asel=document.getElementById('appt-client');
+  if(sel){sel.innerHTML='<option value="">اختر الموكل</option>';clients.forEach(c=>sel.innerHTML+=`<option value="${c.id}">${c.name}</option>`);}
+  if(asel){asel.innerHTML='<option value="">بدون موكل</option>';clients.forEach(c=>asel.innerHTML+=`<option value="${c.id}">${c.name}</option>`);}
+}
+
+function filterClients(q){
+  const rows=document.querySelectorAll('#clients-tbl table tbody tr');
+  rows.forEach(r=>{const txt=r.textContent.toLowerCase();r.style.display=(!q||txt.includes(q.toLowerCase()))?'':'none'});
+}
+
+function saveClient(){
+  const name=document.getElementById('cl-name').value.trim();
+  const nid=document.getElementById('cl-nid').value.trim();
+  if(!name||!nid){showToast('الاسم والرقم القومي مطلوبان');return;}
+  const editId=document.getElementById('edit-client-id').value;
+  const data={name,nid,phone:document.getElementById('cl-phone').value,email:document.getElementById('cl-email').value,addr:document.getElementById('cl-addr').value,poa_num:document.getElementById('cl-poa-num').value,poa_type:document.getElementById('cl-poa-type').value,poa_auth:document.getElementById('cl-poa-auth').value,poa_date:document.getElementById('cl-poa-date').value};
+  if(editId){const idx=clients.findIndex(c=>c.id===editId);if(idx>=0){clients[idx]={...clients[idx],...data};showToast('تم تحديث بيانات الموكل');}}
+  else{data.id='CLT-'+String(clients.length+1).padStart(3,'0');clients.push(data);showToast('تم إضافة الموكل بنجاح');}
+  closeModal('add-client');renderClientsTable();renderDash();clearClientForm();
+}
+
+function clearClientForm(){
+  ['cl-name','cl-nid','cl-phone','cl-email','cl-addr','cl-poa-num','cl-poa-auth','cl-poa-date'].forEach(id=>{const el=document.getElementById(id);if(el)el.value='';});
+  document.getElementById('edit-client-id').value='';
+  document.getElementById('client-modal-title').textContent='إضافة موكل جديد';
+}
+
+function editClient(id){
+  const c=clients.find(x=>x.id===id);if(!c)return;
+  document.getElementById('edit-client-id').value=id;
+  document.getElementById('client-modal-title').textContent='تعديل بيانات الموكل';
+  document.getElementById('cl-name').value=c.name;
+  document.getElementById('cl-nid').value=c.nid;
+  document.getElementById('cl-phone').value=c.phone||'';
+  document.getElementById('cl-email').value=c.email||'';
+  document.getElementById('cl-addr').value=c.addr||'';
+  document.getElementById('cl-poa-num').value=c.poa_num||'';
+  document.getElementById('cl-poa-type').value=c.poa_type||'general';
+  document.getElementById('cl-poa-auth').value=c.poa_auth||'';
+  document.getElementById('cl-poa-date').value=c.poa_date||'';
+  openModal('add-client');
+}
+
+function delClient(id){
+  if(!confirm('هل أنت متأكد من حذف هذا الموكل؟'))return;
+  clients=clients.filter(c=>c.id!==id);
+  renderClientsTable();renderDash();showToast('تم حذف الموكل');
+}
+
+function saveCase(){
+  const cl=document.getElementById('case-client').value;
+  const court=document.getElementById('case-court').value;
+  if(!cl||!court){showToast('الموكل والمحكمة مطلوبان');return;}
+  showToast('تم إضافة القضية بنجاح');closeModal('add-case');
+}
+
+function buildCal(){
+  const grid=document.getElementById('cal-grid');
+  const label=document.getElementById('cal-month-label');
+  label.textContent=months_ar[calMonth]+' '+calYear;
+  const first=new Date(calYear,calMonth,1).getDay();
+  const days=new Date(calYear,calMonth+1,0).getDate();
+  const today=new Date();
+  const isThisMonth=today.getFullYear()===calYear&&today.getMonth()===calMonth;
+  let html='';
+  for(let i=0;i<first;i++)html+='<div></div>';
+  for(let d=1;d<=days;d++){
+    const dateStr=calYear+'-'+String(calMonth+1).padStart(2,'0')+'-'+String(d).padStart(2,'0');
+    const evs=appointments.filter(a=>a.date===dateStr);
+    const isToday=isThisMonth&&d===today.getDate();
+    let cls='cd'+(isToday?' today':'')+(evs.length?' has-ev':'');
+    let evHtml=evs.slice(0,2).map(e=>`<div class="cd-ev ${e.type==='court'?'court':e.type==='meet'?'meet':''}">${e.time} ${e.title.substring(0,10)}</div>`).join('');
+    html+=`<div class="${cls}" onclick="showDayAppts('${dateStr}')"><div class="cd-num">${d}</div>${evHtml}</div>`;
+  }
+  grid.innerHTML=html;
+  renderAppts();
+}
+
+function changeMonth(d){calMonth+=d;if(calMonth>11){calMonth=0;calYear++;}else if(calMonth<0){calMonth=11;calYear--;}buildCal();}
+
+function showDayAppts(date){
+  document.getElementById('appt-list-title').textContent='مواعيد '+date;
+  const day=appointments.filter(a=>a.date===date);
+  renderAppts(day);
+}
+
+function renderAppts(list){
+  const items=list||appointments;
+  document.getElementById('cnt-appts').textContent=appointments.length;
+  if(!items.length){document.getElementById('appt-list').innerHTML='<div style="font-size:12px;color:var(--muted);padding:12px 0;text-align:center">لا توجد مواعيد في هذا اليوم</div>';return;}
+  let h='';
+  const sorted=[...items].sort((a,b)=>a.date>b.date?1:a.date<b.date?-1:a.time>b.time?1:-1);
+  sorted.forEach(a=>{
+    const col=typeColor(a.type);
+    h+=`<div class="appt-card"><div class="appt-dot" style="background:${col}"></div><div class="appt-time">${a.time}</div><div class="appt-info"><div class="appt-title">${a.title}</div><div class="appt-meta">${a.date} · ${clientName(a.client)||'—'} · ${a.loc||'—'}</div></div><div class="appt-actions">${typeBadge(a.type)}<span class="act-btn edit" onclick="editAppt('${a.id}')">تعديل</span><span class="act-btn del" onclick="delAppt('${a.id}')">حذف</span></div></div>`;
+  });
+  document.getElementById('appt-list').innerHTML=h;
+}
+
+function openAddAppt(){
+  document.getElementById('edit-appt-id').value='';
+  document.getElementById('appt-modal-title').textContent='إضافة موعد جديد';
+  document.getElementById('del-appt-btn').style.display='none';
+  ['appt-title','appt-date','appt-loc','appt-notes'].forEach(id=>{const el=document.getElementById(id);if(el)el.value='';});
+  document.getElementById('appt-time').value='09:00';
+  openModal('add-appt');
+}
+
+function editAppt(id){
+  const a=appointments.find(x=>x.id===id);if(!a)return;
+  document.getElementById('edit-appt-id').value=id;
+  document.getElementById('appt-modal-title').textContent='تعديل الموعد';
+  document.getElementById('del-appt-btn').style.display='block';
+  document.getElementById('appt-title').value=a.title;
+  document.getElementById('appt-date').value=a.date;
+  document.getElementById('appt-time').value=a.time;
+  document.getElementById('appt-client').value=a.client||'';
+  document.getElementById('appt-type').value=a.type||'other';
+  document.getElementById('appt-loc').value=a.loc||'';
+  document.getElementById('appt-notes').value=a.notes||'';
+  openModal('add-appt');
+}
+
+function saveAppt(){
+  const title=document.getElementById('appt-title').value.trim();
+  const date=document.getElementById('appt-date').value;
+  const time=document.getElementById('appt-time').value;
+  if(!title||!date){showToast('العنوان والتاريخ مطلوبان');return;}
+  const editId=document.getElementById('edit-appt-id').value;
+  const data={title,date,time,client:document.getElementById('appt-client').value,type:document.getElementById('appt-type').value,loc:document.getElementById('appt-loc').value,notes:document.getElementById('appt-notes').value};
+  if(editId){const idx=appointments.findIndex(a=>a.id===editId);if(idx>=0){appointments[idx]={...appointments[idx],...data};showToast('تم تحديث الموعد');}}
+  else{data.id='APT-'+String(appointments.length+1).padStart(3,'0');appointments.push(data);showToast('تم إضافة الموعد');}
+  closeModal('add-appt');buildCal();renderDash();
+}
+
+function delAppt(id){
+  const realId=id||document.getElementById('edit-appt-id').value;
+  if(!confirm('تأكيد حذف الموعد؟'))return;
+  appointments=appointments.filter(a=>a.id!==realId);
+  closeModal('add-appt');buildCal();renderDash();showToast('تم حذف الموعد');
+}
+
+function searchLib(){
+  const q=document.getElementById('lib-q').value.trim();
+  if(!q)return;
+  document.getElementById('lib-res').innerHTML=`<div style="text-align:center;padding:20px;color:var(--muted);font-size:12px">جاري البحث الذكي عن "${q}"...</div>`;
+  setTimeout(()=>{
+    document.getElementById('lib-res').innerHTML=`<div style="font-size:11px;color:var(--muted);margin-bottom:10px">نتائج البحث الذكي عن: "${q}"</div><div style="background:var(--bg4);border-radius:9px;padding:14px 16px;margin-bottom:8px;border:0.5px solid var(--border)"><div style="font-size:13px;font-weight:500;margin-bottom:4px;color:var(--goldl)">نتيجة ذات صلة — تحليل ذكي</div><div style="font-size:12px;color:var(--muted);line-height:1.6">وجد النظام مواد قانونية متعددة ذات صلة بموضوع "${q}" في القانون المصري. تشمل أحكاماً من القانون المدني والتجاري وقانون الإجراءات.</div><div style="display:flex;gap:6px;margin-top:8px"><span class="badge bb">بحث ذكي</span><span class="badge bgold">تحليل AI</span></div></div>`;
+  },1200);
+}
+
+function setTool(name, msg){
+  document.getElementById('ai-tool-lbl').textContent='أداة: '+name;
+  document.getElementById('ai-msg').textContent=msg;
+}
+
+function sendAI(){
+  const inp=document.getElementById('ai-in');
+  const q=inp.value.trim();if(!q)return;
+  const chat=document.getElementById('ai-chat');
+  chat.innerHTML+=`<div style="background:rgba(255,255,255,.04);border-radius:7px;padding:10px 12px;font-size:12px;color:var(--muted);margin-top:8px;text-align:left">أنت: ${q}</div>`;
+  chat.innerHTML+=`<div class="ai-typing" style="background:rgba(184,150,62,.08);border:0.5px solid var(--border);border-radius:7px;padding:12px;font-size:12.5px;color:var(--muted);margin-top:8px;line-height:1.7">جاري التحليل...</div>`;
+  inp.value='';
+  setTimeout(()=>{
+    const typing=chat.querySelector('.ai-typing');
+    if(typing){typing.className='';typing.style.cssText='background:rgba(184,150,62,.08);border:0.5px solid var(--border);border-radius:7px;padding:12px;font-size:12.5px;color:var(--text);margin-top:8px;line-height:1.7';typing.textContent=`بناءً على طلبك "${q}"، قمت بتحليل المعطيات وفق القانون المصري. يمكنني إعداد المستند القانوني المطلوب بالكامل بناءً على بيانات الموكل والقضية المحددة. هل تريد المتابعة؟`;}
+  },1500);
+}
+
+document.getElementById('date-chip').textContent = new Date().toLocaleDateString('ar-EG',{weekday:'short',year:'numeric',month:'long',day:'numeric'});
+
+document.querySelector('[onclick*="add-appt"]').addEventListener('click', openAddAppt);
+
+renderDash();
+renderClientsTable();
+</script>
